@@ -1,0 +1,72 @@
+
+def binary_subtraction(a, b):
+    # Convert decimal numbers into binary
+    def to_binary(n, bits=8):
+        integer = int(n)
+        fraction = n - integer
+
+        result = bin(integer)[2:] + "."
+
+        for i in range(bits):
+            fraction *= 2
+            bit = int(fraction)
+            result += str(bit)
+            fraction -= bit
+
+        return result.rstrip('0').rstrip('.')
+
+    bin_a = to_binary(a)
+    bin_b = to_binary(b)
+
+    print("First number :", bin_a)
+    print("Second number:", bin_b)
+
+    # Align binary points
+    frac_a = bin_a.split('.')[1] if '.' in bin_a else ''
+    frac_b = bin_b.split('.')[1] if '.' in bin_b else ''
+
+    max_bits = max(len(frac_a), len(frac_b))
+
+    aligned_a = bin_a.replace('.', '').ljust(
+        len(bin_a.replace('.', '')) + max_bits - len(frac_a), '0'
+    )
+    aligned_b = bin_b.replace('.', '').ljust(
+        len(bin_b.replace('.', '')) + max_bits - len(frac_b), '0'
+    )
+
+    # Binary subtraction
+    result = int(aligned_a, 2) - int(aligned_b, 2)
+
+    binary_result = format(result, 'b')
+
+    # Insert binary point
+    binary_result = binary_result.zfill(max_bits + 1)
+    final_binary = binary_result[:-max_bits] + "." + binary_result[-max_bits:]
+
+    print("\nAligned numbers:")
+    print(aligned_a[:-max_bits] + "." + aligned_a[-max_bits:])
+    print(aligned_b[:-max_bits] + "." + aligned_b[-max_bits:])
+
+    print("\nFinal Binary Result:", final_binary)
+    print("Decimal Result:", a - b)
+
+
+# Main program
+binary_subtraction(1.5, 0.25)
+
+
+
+
+
+
+
+output-----
+First number : 1.1
+Second number: 0.01
+
+Aligned numbers:
+1.10
+0.01
+
+Final Binary Result: 1.01
+Decimal Result: 1.25
