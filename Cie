@@ -1,0 +1,56 @@
+def to_binary(n):
+    return format(n & 0xFF, '08b')
+
+def signed_value(n):
+    if n & 0x80:
+        return n - 256
+    return n
+
+def calculate(a, b):
+    A = a & 0xFF
+    B = b & 0xFF
+
+    result = (A + B) & 0xFF
+
+    print("Operand 1:", to_binary(a))
+    print("Operand 2:", to_binary(b))
+    print("Result   :", to_binary(result))
+    print("Decimal Result:", signed_value(result))
+
+    overflow = ((~(A ^ B) & (A ^ result)) & 0x80) != 0
+
+    if overflow:
+        print("Overflow: Yes")
+    else:
+        print("Overflow: No")
+
+# Expression (a)
+print("(a) (+20) + (+15)")
+calculate(20, 15)
+
+print("\n(b) (-20) + (-15)")
+calculate(-20, -15)
+
+output----
+
+(a) (+20) + (+15)
+
+First Operand : 00010100
+Second Operand: 00001111
+Result Binary : 00100011
+Result Decimal: 35
+Overflow      : No
+
+(b) (-20) + (-15)
+
+First Operand : 11101100
+Second Operand: 11110001
+Result Binary : 11011101
+Result Decimal: -35
+Overflow      : No
+
+
+
+
+
+
